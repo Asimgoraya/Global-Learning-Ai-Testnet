@@ -74,8 +74,23 @@ footer{background:#102a56;color:white;text-align:center;padding:25px}
 </section>
 
 <section class="card" id="ai">
-<h2>AI Services</h2>
-<p>Discover artificial intelligence tools, smart solutions and modern digital services.</p>
+  <h2>AI Learning Assistant</h2>
+  <p>Ask a question and get a learning response.</p>
+
+  <input
+    id="learningQuestion"
+    type="text"
+    placeholder="Type your question here..."
+    style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;"
+  >
+
+  <button onclick="answerLearningQuestion()">
+    Ask Question
+  </button>
+
+  <div id="learningAnswer" style="margin-top:15px;padding:12px;background:#f0f4ff;border-radius:8px;">
+    Your answer will appear here.
+  </div>
 </section>
 
 <section class="card" id="pi">
@@ -95,5 +110,41 @@ footer{background:#102a56;color:white;text-align:center;padding:25px}
 <p>© 2026 Global Learning AI. All Rights Reserved.</p>
 </footer>
 
+
+
+
+<script>
+function 
+answerLearningQuestion() {
+    const question = document.getElementById("learningQuestion").value.trim().toLowerCase();
+    const answer = document.getElementById("learningAnswer");
+
+    const isUrdu = /[\u0600-\u06FF]/.test(question);
+
+    if (!question) {
+        answer.innerText = isUrdu
+            ? "براہ کرم پہلے اپنا سوال لکھیں۔"
+            : "Please type a question first.";
+    } else if (question.includes("ai") || question.includes("artificial intelligence") || question.includes("مصنوعی ذہانت")) {
+        answer.innerText = isUrdu
+            ? "AI کا مطلب مصنوعی ذہانت ہے۔ یہ ایسی ٹیکنالوجی ہے جس کی مدد سے کمپیوٹر انسانوں جیسے کچھ ذہین کام کر سکتے ہیں۔"
+            : "AI means Artificial Intelligence. It helps computers perform tasks that normally require human intelligence.";
+    } else if (question.includes("computer") || question.includes("کمپیوٹر")) {
+        answer.innerText = isUrdu
+            ? "کمپیوٹر ایک الیکٹرانک مشین ہے جو معلومات کو محفوظ اور پراسیس کرتی ہے۔"
+            : "A computer is an electronic device that processes information and helps us perform different tasks.";
+    } else if (question.includes("pi") || question.includes("پائی")) {
+        answer.innerText = isUrdu
+            ? "Pi Network ایک بلاک چین ایکوسسٹم ہے۔ اس کے استعمال سے پہلے اس کے ٹولز اور حفاظت کے بارے میں ضرور سیکھیں۔"
+            : "Pi Network is a blockchain ecosystem. Always learn about its tools and safety before making transactions.";
+    } else {
+        answer.innerText = isUrdu
+            ? "بہت اچھا سوال! یہ ہمارے ابتدائی ڈیمو کا حصہ ہے۔ مزید سوالات کے جوابات بعد میں شامل کیے جائیں گے۔"
+            : "Great question! This is our first demo version. More learning features will be added soon."
+            ;}
+  
+
+</script>
 </body>
+
 </html>
